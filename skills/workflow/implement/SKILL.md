@@ -7,21 +7,12 @@ description: Implement a change through to a pull request. Use when the user's r
 
 ## Steps
 
-1. **Branch** from this work's base, or stay on this work's branch.
+1. **Branch**: on the default branch, pull it and branch off; on a branch with an open PR, stop; on any other branch, stay.
 2. **Build** the change, proving each behavior it changes.
 3. **Verify** with the project's checks, and trace every acceptance criterion.
 4. **Commit** the proved changes with the `/commit` skill.
 5. **Review** the branch with `/review` in a subagent, fixing or declining every finding.
-6. **PR**: open or update the pull request with the `/to-pr` skill.
-
-## Branch
-
-When HEAD is already this work's branch, stay on it; its base is the open PR's base, else the base chosen below. Otherwise choose a base and branch from it:
-
-- **Base**: the remote default branch (`origin/<default>`) after a fetch, unless this work builds on commits that exist only on another unmerged branch (a **Blocked by** ticket's branch, or the branch checked out now). Then base on that branch.
-- **Create**: `git switch --no-track -c <name> <base>`; `--no-track` keeps a remote base from becoming the push target. Name it from the ticket id plus a short kebab slug when a ticket exists (e.g. `42-add-login`); otherwise a kebab slug from the change intent. Earlier work arrives only through the base.
-
-Done when: HEAD is on this work's branch, its name matches that pattern, and `git merge-base --is-ancestor <base> HEAD` succeeds (a read-only check that HEAD contains every commit on the base).
+6. **PR**: open the pull request with the `/to-pr` skill.
 
 ## Build
 
@@ -47,7 +38,7 @@ Done when: `git status` shows a clean tree for the intended work.
 
 ## Review
 
-Dispatch a subagent to run the `/review` skill on this branch. Give it the base from Branch, and the ticket or spec path, else the user's ask verbatim. When this run has an earlier review, or the open PR has a `## Review` section, also give it the latest report and every finding declined so far, each with its reason.
+Dispatch a subagent to run the `/review` skill on this branch. Give it the ticket or spec path, else the user's ask verbatim. When this run has an earlier review, also give it the latest report and every finding declined so far, each with its reason.
 
 Answer every finding in the report. Fix each one you agree with by the narrowest change, built, proved and committed through Build, Verify and Commit. Decline the rest, each with a one-line reason and its evidence, such as a `path:line`, a test or command output. After a review that led to a fix, dispatch a follow-up review the same way, up to three reviews per run.
 
@@ -55,8 +46,8 @@ Done when: a review has returned its report, every finding is fixed or declined,
 
 ## PR
 
-Open or update the pull request with the `/to-pr` skill, against the base from Branch, and use `/to-pr` for every PR you create or edit. Give it each open check from Build and Verify and each deferral with its reason for the test plan, and a review report for a `## Review` heading in the body.
+Open the pull request with the `/to-pr` skill. Give it each open check from Build and Verify and each deferral with its reason for the test plan, and a findings table for a `## Review` heading in the body.
 
-The report opens with the last review's mode, reviewed commit, base and intent's source. Then comes a table of every finding so far, with the review table's columns plus a Reason column. A finding `HEAD` no longer has is Resolved, and a declined finding `HEAD` still has is Outstanding with its reason. With no finding so far, the report says "No findings" in place of the table.
+The table has every finding in this run, with the review table's columns plus a Reason column. A finding `HEAD` no longer has is Resolved, and a declined finding `HEAD` still has is Outstanding with its reason. With no finding in this run, give "No findings" in place of the table.
 
-Done when: `/to-pr` has returned the PR URL, and the PR body has every open check and deferral in its test plan, and the review report under `## Review`.
+Done when: `/to-pr` has returned the PR URL, and the PR body has every open check and deferral in its test plan, and the findings table or "No findings" under `## Review`.
