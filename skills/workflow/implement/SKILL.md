@@ -7,7 +7,7 @@ description: Implement a change through to a pull request. Use when the user's r
 
 ## Steps
 
-1. **Branch**: on the default branch, pull it and branch off; on a branch with an open PR, stop, because follow-up work on an open PR is done by hand; on any other branch, stay.
+1. **Branch**: on the default branch, pull it and branch off; on a branch with an open PR, stop; on any other branch, stay.
 2. **Build** the change, proving each behavior it changes.
 3. **Verify** with the project's checks, and trace every acceptance criterion.
 4. **Commit** the proved changes with the `/commit` skill.
