@@ -7,12 +7,12 @@ description: Implement a change through to a pull request. Use when the user's r
 
 ## Steps
 
-1. **Branch**: on the default branch, pull it and branch off; on any other branch, stay.
+1. **Branch**: on the default branch, pull it and branch off; on a branch with an open PR, stop, because follow-up work on an open PR is done by hand; on any other branch, stay.
 2. **Build** the change, proving each behavior it changes.
 3. **Verify** with the project's checks, and trace every acceptance criterion.
 4. **Commit** the proved changes with the `/commit` skill.
 5. **Review** the branch with `/review` in a subagent, fixing or declining every finding.
-6. **PR**: open or update the pull request with the `/to-pr` skill.
+6. **PR**: open the pull request with the `/to-pr` skill.
 
 ## Build
 
@@ -46,7 +46,7 @@ Done when: a review has returned its report, every finding is fixed or declined,
 
 ## PR
 
-Open or update the pull request with the `/to-pr` skill, and use `/to-pr` for every PR you create or edit. Give it each open check from Build and Verify and each deferral with its reason for the test plan, and a findings table for a `## Review` heading in the body.
+Open the pull request with the `/to-pr` skill. Give it each open check from Build and Verify and each deferral with its reason for the test plan, and a findings table for a `## Review` heading in the body.
 
 The table has every finding in this run, with the review table's columns plus a Reason column. A finding `HEAD` no longer has is Resolved, and a declined finding `HEAD` still has is Outstanding with its reason. With no finding in this run, give "No findings" in place of the table.
 
