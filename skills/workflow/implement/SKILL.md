@@ -38,7 +38,7 @@ Done when: `git status` shows a clean tree for the intended work.
 
 ## Review
 
-Dispatch a subagent to run the `/review` skill on this branch. Give it the ticket or spec path, else the user's ask verbatim. When this run has an earlier review, or the open PR has a `## Review` section, also give it the latest report and every finding declined so far, each with its reason.
+Dispatch a subagent to run the `/review` skill on this branch. Give it the ticket or spec path, else the user's ask verbatim. When this run has an earlier review, also give it the latest report and every finding declined so far, each with its reason.
 
 Answer every finding in the report. Fix each one you agree with by the narrowest change, built, proved and committed through Build, Verify and Commit. Decline the rest, each with a one-line reason and its evidence, such as a `path:line`, a test or command output. After a review that led to a fix, dispatch a follow-up review the same way, up to three reviews per run.
 
@@ -46,8 +46,8 @@ Done when: a review has returned its report, every finding is fixed or declined,
 
 ## PR
 
-Open or update the pull request with the `/to-pr` skill, and use `/to-pr` for every PR you create or edit. Give it each open check from Build and Verify and each deferral with its reason for the test plan, and a review report for a `## Review` heading in the body.
+Open or update the pull request with the `/to-pr` skill, and use `/to-pr` for every PR you create or edit. Give it each open check from Build and Verify and each deferral with its reason for the test plan, and a findings table for a `## Review` heading in the body.
 
-The report opens with the last review's mode, reviewed commit, base and intent's source. Then comes a table of every finding so far, with the review table's columns plus a Reason column. A finding `HEAD` no longer has is Resolved, and a declined finding `HEAD` still has is Outstanding with its reason. With no finding so far, the report says "No findings" in place of the table.
+The table has every finding in this run, with the review table's columns plus a Reason column. A finding `HEAD` no longer has is Resolved, and a declined finding `HEAD` still has is Outstanding with its reason. With no finding in this run, give "No findings" in place of the table.
 
-Done when: `/to-pr` has returned the PR URL, and the PR body has every open check and deferral in its test plan, and the review report under `## Review`.
+Done when: `/to-pr` has returned the PR URL, and the PR body has every open check and deferral in its test plan, and the findings table or "No findings" under `## Review`.
