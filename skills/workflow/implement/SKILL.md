@@ -7,7 +7,7 @@ description: Implement a change through to a pull request. Use when the user's r
 
 ## Steps
 
-1. **Branch**: on the default branch, pull it and branch off; on a branch with an open PR, stop; on any other branch, stay.
+1. **Branch**: the base is the branch the user named, else the default branch. When the user named a base, or HEAD is on the default branch, switch to the base, pull it and branch off. Otherwise, on a branch with an open PR, stop; on any other branch, stay.
 2. **Build** the change, proving each behavior it changes.
 3. **Verify** with the project's checks, and trace every acceptance criterion.
 4. **Commit** the proved changes with the `/commit` skill.
@@ -38,7 +38,7 @@ Done when: `git status` shows a clean tree for the intended work.
 
 ## Review
 
-Dispatch a subagent to run the `/review` skill on this branch. Give it the ticket or spec path, else the user's ask verbatim. When this run has an earlier review, also give it the latest report and every finding declined so far, each with its reason.
+Dispatch a subagent to run the `/review` skill on this branch. Give it the base the user named, if any, and every ticket or spec path this run implements, else the user's ask verbatim. When this run has an earlier review, also give it the latest report and every finding declined so far, each with its reason.
 
 Answer every finding in the report. Fix each one you agree with by the narrowest change, built, proved and committed through Build, Verify and Commit. Decline the rest, each with a one-line reason and its evidence, such as a `path:line`, a test or command output. After a review that led to a fix, dispatch a follow-up review the same way, up to three reviews per run.
 
@@ -46,7 +46,7 @@ Done when: a review has returned its report, every finding is fixed or declined,
 
 ## PR
 
-Open the pull request with the `/to-pr` skill. Give it each open check from Build and Verify and each deferral with its reason for the test plan, and a findings table for a `## Review` heading in the body.
+Open the pull request against the base with the `/to-pr` skill. Give it each open check from Build and Verify and each deferral with its reason for the test plan, and a findings table for a `## Review` heading in the body.
 
 The table has every finding in this run, with the review table's columns plus a Reason column. A finding `HEAD` no longer has is Resolved, and a declined finding `HEAD` still has is Outstanding with its reason. With no finding in this run, give "No findings" in place of the table.
 
