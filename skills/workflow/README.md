@@ -10,7 +10,7 @@ Use [implement](implement/SKILL.md) for the full delivery workflow. It runs when
 implement → commit → review → to-pr
 ```
 
-It implements and proves the change, then uses [commit](commit/SKILL.md) to create commits and [review](review/SKILL.md) to review the branch. It fixes the findings it agrees with and reviews again, then uses [to-pr](to-pr/SKILL.md) to open the PR with this run's findings and their status. It branches off the default branch, or a base you name, and stops on a branch with an open PR.
+It implements and proves the change, then uses [commit](commit/SKILL.md) to create commits and [review](review/SKILL.md) to review the branch. It fixes the findings it agrees with and reviews again, then uses [to-pr](to-pr/SKILL.md) to open the PR with this run's findings and their status. It branches off the default branch, or a base you name, which it creates when the remote does not have it. Without a named base, it stops on a branch that has a PR.
 
 You can also use the skills independently:
 

@@ -7,7 +7,7 @@ description: Implement a change through to a pull request. Use when the user's r
 
 ## Steps
 
-1. **Branch**: the base is the branch the user named, else the default branch. When the user named a base, or HEAD is on the default branch, switch to the base, pull it and branch off. Otherwise, on a branch with an open PR, stop; on any other branch, stay.
+1. **Branch**: the base is the branch the user named, else the default branch. When the remote has no branch with the named base's name, create it from the updated default branch and push it. When the user named a base, or HEAD is on the default branch, switch to the base, pull it and branch off. Otherwise, on a branch that has a PR in any state, stop; on any other branch, stay.
 2. **Build** the change, proving each behavior it changes.
 3. **Verify** with the project's checks, and trace every acceptance criterion.
 4. **Commit** the proved changes with the `/commit` skill.
