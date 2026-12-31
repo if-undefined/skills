@@ -18,9 +18,9 @@ description: Implement a change through to a pull request. Use when the user's r
 
 Implement against the tickets or spec until their acceptance criteria are met. When neither is present, implement the user's ask the same way.
 
-Prove each behavior you change and each refactor as you make it. Exercise it the way its consumers use it, make the change, exercise it again, and compare the results with what the ticket, ask or review finding requires. Proof is evidence you observed yourself in this session. Keep each proof as a test when the project's test setup can express it. For a change that already exists, get the earlier result from a temporary worktree at the last commit without it. Record what you cannot prove as an open check for the PR's test plan.
+Prove each behavior you change as you make it. Exercise it the way its consumers use it, make the change, exercise it again, and compare the results with what the ticket, ask or review finding requires. Prove each refactor by running the checks that cover it after the change; with no such check, prove it as a behavior. Proof is evidence you observed yourself in this session. Keep each proof as a test when the project's test setup can express it. For a change that already exists, get the earlier result from a temporary worktree at the last commit without it. Record what you cannot prove as an open check for the PR's test plan.
 
-Done when: every acceptance criterion, or each part of the stated ask, is satisfied or deferred with the reason it cannot be met, and every changed behavior and refactor has earlier and later results that match what is required, or an open check.
+Done when: every acceptance criterion, or each part of the stated ask, is satisfied or deferred with the reason it cannot be met, every changed behavior has earlier and later results that match what is required or an open check, and every refactor has its covering checks passing or an open check.
 
 ## Verify
 
