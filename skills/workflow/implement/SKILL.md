@@ -46,8 +46,8 @@ Done when: a review has returned its report, every finding is fixed or declined,
 
 ## PR
 
-Open the pull request against the base with the `/to-pr` skill. Give it each open check from Build and Verify and each deferral with its reason for the test plan, and a findings table for a `## Review` heading in the body.
+Open the pull request against the base with the `/to-pr` skill. Give it each open check from Build and Verify and each deferral with its reason for the test plan, and the last review's findings table, or its "No findings", for a `## Review` heading in the body.
 
-The table has every finding in this run, with the review table's columns plus a Reason column. A finding `HEAD` no longer has is Resolved, and a declined finding `HEAD` still has is Outstanding with its reason. With no finding in this run, give "No findings" in place of the table.
+Before you give the table, mark each finding from the last review that you declined as Declined, with its reason in the Reason column. Leave every other row as the review gave it.
 
 Done when: `/to-pr` has returned the PR URL, and the PR body has every open check and deferral in its test plan, and the findings table or "No findings" under `## Review`.
