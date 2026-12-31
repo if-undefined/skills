@@ -13,7 +13,7 @@ description: Pull requests. Open one or refresh an existing PR description.
 
 ## Title and body
 
-Write every line about the diff: what it changes, and how a reader can check it. Give a new PR the repository's conventional-commit title, and keep the title on a description-only update. Drop "What changed" when it repeats the Summary. Tick a test-plan box only when you have its passing result. Under `## Review`, copy the findings table you were given, without the report's intro line, and write each Evidence cell as a `path:line`, test or command output. With no table given, keep an existing `## Review` section as it is.
+Write every line about the diff: what it changes, and how a reader can check it. Give a new PR the repository's conventional-commit title, and keep the title on a description-only update. Drop "What changed" when it repeats the Summary. Tick a test-plan box only when you have its passing result. Under `## Review`, copy the findings table you were given, without the report's intro line. With no table given, keep an existing `## Review` section as it is.
 
 ```markdown
 ## Summary
