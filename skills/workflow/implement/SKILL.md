@@ -38,7 +38,7 @@ Done when: `git status` shows a clean tree for the intended work.
 
 ## Review
 
-Dispatch a subagent to run the `/review` skill on this branch. Give it the base the user named, if any, and every ticket or spec path this run implements, else the user's ask verbatim. When this run has an earlier review, also give it the latest report and every finding declined so far, each with its reason.
+Dispatch a subagent to run the `/review` skill on this branch, and tell it that it was dispatched. Give it the base the user named, if any, and every ticket or spec path this run implements, else the user's ask verbatim. When this run has an earlier review, also give it the latest report and every finding declined so far, each with its reason.
 
 Answer every finding in the report. Fix each one you agree with, and build, prove and commit each fix through Build, Verify and Commit. Decline the rest, each with a one-line reason and its evidence, such as a `path:line`, a test or command output. After a review that led to a fix, dispatch a follow-up review the same way, up to three reviews per run.
 
