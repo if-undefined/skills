@@ -20,7 +20,7 @@ description: Use for every commit, of any size.
 
 ## Commit message format
 
-Use conventional commits: `<type>: <subject>` in imperative mood.
+Use conventional commits: `<type>: <subject>` in imperative mood. When recent subjects use a scope, add one the same way, as in `<type>(<scope>): <subject>`.
 
 Keep messages to a single line. Focus on the purpose of the change, not a file-by-file changelog.
 
