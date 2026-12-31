@@ -16,7 +16,7 @@ description: Implement a change through to a pull request. Use when the user's r
 
 ## Build
 
-Implement against the tickets or spec until their acceptance criteria are met. Prefer the narrowest change that satisfies them. When neither is present, implement the user's ask the same way.
+Implement against the tickets or spec until their acceptance criteria are met. When neither is present, implement the user's ask the same way.
 
 Prove each behavior you change and each refactor as you make it. Exercise it the way its consumers use it, make the change, exercise it again, and compare the results with what the ticket, ask or review finding requires. Proof is evidence you observed yourself in this session. Keep each proof as a test when the project's test setup can express it. For a change that already exists, get the earlier result from a temporary worktree at the last commit without it. Record what you cannot prove as an open check for the PR's test plan.
 
@@ -40,7 +40,7 @@ Done when: `git status` shows a clean tree for the intended work.
 
 Dispatch a subagent to run the `/review` skill on this branch. Give it the base the user named, if any, and every ticket or spec path this run implements, else the user's ask verbatim. When this run has an earlier review, also give it the latest report and every finding declined so far, each with its reason.
 
-Answer every finding in the report. Fix each one you agree with by the narrowest change, built, proved and committed through Build, Verify and Commit. Decline the rest, each with a one-line reason and its evidence, such as a `path:line`, a test or command output. After a review that led to a fix, dispatch a follow-up review the same way, up to three reviews per run.
+Answer every finding in the report. Fix each one you agree with, and build, prove and commit each fix through Build, Verify and Commit. Decline the rest, each with a one-line reason and its evidence, such as a `path:line`, a test or command output. After a review that led to a fix, dispatch a follow-up review the same way, up to three reviews per run.
 
 Done when: a review has returned its report, every finding is fixed or declined, and the run's last review led to no fix or was its third.
 
