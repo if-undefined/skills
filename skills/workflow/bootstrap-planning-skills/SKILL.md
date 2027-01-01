@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Bootstrap planning skills
 
-Install Matt Pocock's engineering planning skills in the **target repo** (where this skill is invoked), run `/setup-matt-pocock-skills` for per-repo configuration, and document the planning pipeline in `AGENTS.md`. Delivery stays in existing workflow skills (`/implement` → `/commit` → `/to-pr`).
+Install Matt Pocock's engineering planning skills in the **target repo** (where this skill is invoked), run `/setup-matt-pocock-skills` for per-repo configuration, and document the planning pipeline in `AGENTS.md`. Delivery stays in `/implement`.
 
 All installs and writes happen in the target repo — not in `if-undefined/skills`.
 
