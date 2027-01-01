@@ -24,7 +24,7 @@ Done when: every acceptance criterion, or each part of the stated ask, is satisf
 
 ## Verify
 
-Run the project's checks that cover the changed code. A check that fails the same way in a temporary worktree at the last commit gets an open check.
+Run the project's checks that cover the changed code. A check that fails the same way in a temporary worktree at the commit this run started from gets an open check.
 
 **Trace criteria.** Map each acceptance criterion to the test, file, or behavior that proves it. A fixture or artifact a ticket names must be the real one. Fix each unmapped criterion or defer it as in Build.
 
