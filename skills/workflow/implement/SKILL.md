@@ -32,7 +32,7 @@ Done when: every project check that covers the changed code has run and passes o
 
 ## Commit
 
-Commit the proved changes with the `/commit` skill, and use `/commit` for every commit.
+Commit with `/commit`.
 
 Done when: `git status` shows a clean tree for the intended work.
 
