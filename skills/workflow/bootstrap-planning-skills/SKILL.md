@@ -49,7 +49,6 @@ All installs and writes happen in the target repo — not in `if-undefined/skill
    - **Tickets that block each other** — `/implement <ticket> against feature/<name>` for each ticket, merging its PR before the next; then `/to-pr` on `feature/<name>`
    - **Quick stress-test** — `/grilling` (switch to `/grill-with-docs` to persist domain docs)
    - **Conversation already settled** — `/to-spec` directly, then `/to-tickets` if needed
-   - **Codebase audit** — `/improve` (plans in `plans/`; optionally feed `/to-tickets` for GitHub-tracked execution)
    ```
 
    Merge in-place if `### Skill workflows` already exists. Do not duplicate or overwrite `/setup-matt-pocock-skills`' subsections.
