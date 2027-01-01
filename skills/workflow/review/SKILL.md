@@ -7,7 +7,7 @@ description: Review a branch or pull request against the project rules and its t
 
 When a user invokes this skill directly, dispatch a fresh subagent to run it, giving it their request verbatim and telling it that it was dispatched, then relay its report unchanged. A dispatched reviewer starts at Scope.
 
-Read the change **cold**: as a reviewer who did not write it, trusting the diff and the files over any summary of them. Report what is worth changing before merge; the reader decides what to fix. A sound branch gets "No findings", and that is a complete review.
+Read the change **cold**: as a reviewer who did not write it, trusting the diff and the files over any summary of them. Report what is worth changing before merge; the reader decides what to fix. A sound branch gets no new findings, and that is a complete review.
 
 ## Steps
 
@@ -73,6 +73,6 @@ Location is `path:line`, Severity is Blocking or Suggestion, and Status is Outst
 
 A follow-up keeps every row of the earlier table, in order and under its number. A finding marked resolved becomes Resolved, a finding marked declined becomes Declined with its reason, and a still-open finding stays Outstanding. New findings follow, numbered on from the highest.
 
-With no findings, write "No findings" in place of the table.
+With no findings and no earlier rows, write "No findings" in place of the table.
 
-Done when: the report opens with its mode and reviewed commit, and every kept finding and earlier row is in the table, or "No findings" is stated.
+Done when: the report opens with its mode and reviewed commit, and every kept finding and earlier row is in the table, or, with neither, "No findings" is stated.
