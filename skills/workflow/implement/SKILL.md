@@ -38,16 +38,16 @@ Done when: `git status` shows a clean tree for the intended work.
 
 ## Review
 
-Dispatch a subagent to run the `/review` skill on this branch. Give it the base the user named, if any, and every ticket or spec path this run implements, else the user's ask verbatim. When this run has an earlier review, also give it the latest report and every finding declined so far, each with its reason.
+Dispatch a subagent to run the `/review` skill on this branch, and tell it that it was dispatched. Give it the base the user named, if any, and every ticket or spec path this run implements, else the user's ask verbatim. When this run has an earlier review, also give it the latest report and every finding declined so far, each with its reason.
 
-Answer every finding in the report. Fix each one you agree with, and build, prove and commit each fix through Build, Verify and Commit. Decline the rest, each with a one-line reason and its evidence, such as a `path:line`, a test or command output. After a review that led to a fix, dispatch a follow-up review the same way, up to three reviews per run.
+Answer every finding in the report. Fix each one you agree with, and build, prove and commit each fix through Build, Verify and Commit. Commit each fix as a new commit on top of the reviewed commit, so a follow-up review can find the commit it reviewed. Decline the rest, each with a one-line reason and its evidence, such as a `path:line`, a test or command output. After a review that led to a fix, dispatch a follow-up review the same way, up to three reviews per run.
 
 Done when: a review has returned its report, every finding is fixed or declined, and the run's last review led to no fix or was its third.
 
 ## PR
 
-Open the pull request against the base with the `/to-pr` skill. Give it each open check from Build and Verify and each deferral with its reason for the test plan, and a findings table for a `## Review` heading in the body.
+Open the pull request against the base with the `/to-pr` skill. Give it each open check from Build and Verify and each deferral with its reason for the test plan, and the last review's findings table, or its "No findings", for a `## Review` heading in the body.
 
-The table has every finding in this run, with the review table's columns plus a Reason column. A finding `HEAD` no longer has is Resolved, and a declined finding `HEAD` still has is Outstanding with its reason. With no finding in this run, give "No findings" in place of the table.
+Before you give the table, mark each finding from the last review that you declined as Declined, with its reason in the Reason column. Leave every other row as the review gave it.
 
 Done when: `/to-pr` has returned the PR URL, and the PR body has every open check and deferral in its test plan, and the findings table or "No findings" under `## Review`.

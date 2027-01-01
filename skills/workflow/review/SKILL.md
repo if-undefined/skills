@@ -66,12 +66,12 @@ Done when: every candidate has been re-read, and every kept finding passes its t
 
 Open with the mode, the reviewed commit (`git rev-parse --short HEAD`), the base and the intent's source. A follow-up then lists each earlier Outstanding finding with its mark. Then one table:
 
-| #   | Severity | Location | Issue | Evidence | Status |
-| --- | -------- | -------- | ----- | -------- | ------ |
+| #   | Severity | Location | Issue | Evidence | Status | Reason |
+| --- | -------- | -------- | ----- | -------- | ------ | ------ |
 
-Location is `path:line`, Severity is Blocking or Suggestion, and Status is Outstanding or Resolved. Each new finding is Outstanding. A full review lists blocking findings first.
+Location is `path:line`, Severity is Blocking or Suggestion, and Status is Outstanding, Resolved or Declined. Reason gives the reason for each Declined finding and is empty otherwise. Each new finding is Outstanding. A full review lists blocking findings first.
 
-A follow-up keeps every row of the earlier table, in order and under its number. A finding marked resolved becomes Resolved; a still-open or declined finding stays Outstanding. New findings follow, numbered on from the highest.
+A follow-up keeps every row of the earlier table, in order and under its number. A finding marked resolved becomes Resolved, a finding marked declined becomes Declined with its reason, and a still-open finding stays Outstanding. New findings follow, numbered on from the highest.
 
 With no findings, write "No findings" in place of the table.
 
