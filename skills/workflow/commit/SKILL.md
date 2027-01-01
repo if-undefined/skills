@@ -33,4 +33,3 @@ feat: implement JWT-based authentication
 ## Guardrails
 
 - Do not use destructive git commands unless the user explicitly requests them.
-- Do not co-author commits by the agent in the message.
